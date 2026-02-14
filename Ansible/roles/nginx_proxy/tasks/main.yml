@@ -1,0 +1,25 @@
+- name: Install nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Configure proxy
+  copy:
+    dest: /etc/nginx/sites-available/default
+    content: |
+      server {
+          listen 3000;
+
+          location / {
+              proxy_pass http://{{ groups['web'][0] }};
+          }
+      }
+
+- name: Restart nginx
+  service:
+    name: nginx
+    state: restarted
+    enabled: yes
+
+# tasks file for roles/nginx_proxy

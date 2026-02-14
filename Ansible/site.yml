@@ -1,0 +1,14 @@
+- hosts: all
+  become: yes
+  roles:
+    - vm_setup
+
+- hosts: web
+  become: yes
+  roles:
+    - nginx_web
+
+- hosts: proxy
+  become: yes
+  roles:
+    - nginx_proxy
